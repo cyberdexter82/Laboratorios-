@@ -1,0 +1,54 @@
+#include <Arduino.h>
+
+#define LED_PIN 13
+
+int unit = 200;
+
+// Punto
+void dot() {
+    digitalWrite(LED_PIN, HIGH);
+    delay(unit);
+    digitalWrite(LED_PIN, LOW);
+    delay(unit);
+}
+
+// Raya
+void dash() {
+    digitalWrite(LED_PIN, HIGH);
+    delay(unit * 3);
+    digitalWrite(LED_PIN, LOW);
+    delay(unit);
+}
+
+// Espacio entre letras
+void letterSpace() {
+    delay(unit * 2);
+}
+
+// Espacio entre palabras
+void wordSpace() {
+    delay(unit * 6);
+}
+
+void setup() {
+    pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+
+    // R (· — ·)
+    dot(); dash(); dot();
+    letterSpace();
+
+    // A (· —)
+    dot(); dash();
+    letterSpace();
+
+    // U (· · —)
+    dot(); dot(); dash();
+    letterSpace();
+
+    // L (· — · ·)
+    dot(); dash(); dot(); dot();
+    wordSpace();
+}
